@@ -1,0 +1,403 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navbar Wrapper ko transparent rakhein taaki niche wala background dikhe */
+.navbar-wrapper {
+  width: 100%;
+  background-color: transparent; /* Changed from white */
+  border-bottom: none;          /* Border hata di */
+  position: sticky;
+  top: 10px;                   /* Thoda top se gap dene ke liye */
+  z-index: 1000;
+  padding: 0 20px;             /* Side se padding taaki screen se chipke nahi */
+}
+
+/* Is container ko main capsule shape deni hai */
+.navbar-container {
+   width: 92%; 
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1050px;      /* Capsule ko thoda compact karega */
+  margin: 0 auto;   
+  padding: 8px 10px 8px 40px;  /* Left mein zyada space, right mein button ke liye adjust kiya */
+  
+  /* Image jaisa Border Radius aur Styling */
+  background-color: rgba(255, 255, 255, 0.9); /* Glassy white look */
+  backdrop-filter: blur(10px);               /* Optional: Blur effect */
+  border-radius: 100px;                      /* Isse fully round (capsule) banega */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);  /* Halka shadow depth ke liye */
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Contact Button ko pill shape dena */
+.contact-btn {
+  background: #c81f2e; /* Solid red color as per image */
+  color: white;
+  border: none;
+  padding: 15px 40px;  /* Padding adjust ki image match karne ke liye */
+  border-radius: 100px; /* Fully rounded corners */
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.contact-btn:hover {
+  background: #a31824;
+}
+
+/* Divider styling */
+.vertical-divider {
+  height: 35px;
+  width: 1px;
+  background-color: #ccc;
+  margin-left: 20px;
+}
+
+/* Logo */
+.logo-section {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-logo {
+  height: 42px;
+}
+
+.vertical-divider {
+  height: 40px;
+  width: 1.5px;
+  background-color: #e0e0e0;
+  margin-left: 20px;
+}
+
+/* Nav links */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 35px;
+  align-items: center;
+}
+
+.nav-item {
+  text-decoration: none;
+  color: #333;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.nav-item.active {
+  font-weight: 700;
+  color: #000;
+}
+
+.dropdown-arrow {
+  font-size: 12px;
+}
+
+/* Button */
+.contact-btn {
+  background: linear-gradient(90deg, #c81f2e, #a31824);
+  color: white;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mobile-cta {
+  display: none;
+}
+
+/* Hamburger */
+.mobile-menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.bar {
+  width: 25px;
+  height: 3px;
+  background: #333;
+  transition: 0.3s;
+}
+
+/* Animation */
+.bar.open:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.bar.open:nth-child(2) {
+  opacity: 0;
+}
+
+.bar.open:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+
+
+
+
+
+
+/* Dropdown container */
+.dropdown {
+  position: relative;
+}
+
+/* Hidden by default */
+.mega-menu {
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 95vw;
+  max-width: 1050px;
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 25px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s ease;
+  z-index: 999;
+}
+
+/* Show on hover */
+.dropdown:hover .mega-menu {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Grid */
+.mega-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* Card */
+.mega-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.mega-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  transition: 0.4s;
+}
+
+.mega-card span {
+  position: absolute;
+  bottom: 12px;
+  left: 15px;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 15px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+}
+
+/* Hover zoom */
+.mega-card:hover img {
+  transform: scale(1.08);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===============================
+   MOBILE MEGA MENU
+================================ */
+
+@media (max-width: 900px) {
+  .mega-menu {
+    position: fixed;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 92%;
+    max-height: 70vh;
+    overflow-y: auto;
+    border-radius: 20px;
+    padding: 20px;
+  }
+
+  .mega-container {
+    grid-template-columns: 1fr;   /* 1 card per row */
+    gap: 18px;
+  }
+
+  .mega-card img {
+    height: 180px;
+  }
+
+  .mega-card span {
+    font-size: 16px;
+  }
+
+  /* Prevent hover requirement on mobile */
+  .dropdown:hover .mega-menu {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* ===============================
+   SMALL PHONES
+================================ */
+
+@media (max-width: 480px) {
+  .mega-menu {
+    top: 70px;
+    padding: 15px;
+    border-radius: 16px;
+  }
+
+  .mega-card img {
+    height: 150px;
+  }
+
+  .mega-card span {
+    font-size: 14px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===============================
+   MOBILE CAPSULE NAVBAR
+   (Like Image You Shared)
+================================ */
+
+@media (max-width: 768px) {
+
+  .navbar-wrapper {
+    padding: 0;
+    top: 8px;
+  }
+
+  .navbar-container {
+    width: 75%;
+    margin: 0 auto;
+    padding: 12px 18px;
+    border-radius: 60px;
+    background: rgba(240, 240, 240, 0.95);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  }
+
+  /* Logo Left */
+  .logo-section {
+    flex: 1;
+  }
+
+  .navbar-logo {
+    height: 30px;
+  }
+
+  .vertical-divider {
+    display: none;
+  }
+
+  /* Hamburger Right */
+  .mobile-menu-toggle {
+    display: flex;
+    z-index: 1001;
+  }
+
+  .bar {
+    width: 26px;
+    height: 2.5px;
+    background: #000;
+    border-radius: 5px;
+  }
+
+  /* Hide desktop button */
+  .desktop-cta {
+    display: none;
+  }
+
+  /* Floating menu (like card under capsule) */
+  .nav-links {
+    position: absolute;
+    top: 115%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 92%;
+    background: white;
+    border-radius: 22px;
+    padding: 22px 0;
+    gap: 20px;
+    flex-direction: column;
+    display: none;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    animation: dropdown 0.3s ease;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-item {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .mobile-cta {
+    display: block;
+    width: 80%;
+  }
+
+  .mobile-cta .contact-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+  }
+}
+
+/* Smooth dropdown animation */
+@keyframes dropdown {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}

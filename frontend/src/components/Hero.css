@@ -1,0 +1,267 @@
+.hero-container {
+  width: 100%;
+  height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff; /* Outside background */
+}
+
+.hero-video-wrapper {
+  position: relative;
+  width: 80%; /* Adjust margin from sides */
+  height: 80vh; /* Adjust height for top/bottom margin */
+  border-radius: 50px; /* Exact rounded corners from image */
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4); /* Dark shade to match image */
+}
+
+.hero-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: white;
+  width: 80%;
+  z-index: 2;
+}
+
+.hero-title {
+  font-size: 2.3rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.highlight-red {
+  color: #e32626; /* Specific red color */
+}
+
+.hero-description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 0 auto 30px auto;
+  opacity: 0.9;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.btn-reds {
+  background-color: #e32626;
+  color: white;
+  border: none;
+  /* padding: 15px 40px; */
+  padding: 15px 42px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  
+}
+
+.btn-outliness {
+  background: rgba(255, 255, 255, 0.12);     
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  padding: 15px 42px;                    /* Capsule shape */
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  color: white;
+  border: 1.5px solid rgba(255,255,255,0.9);
+  background: transparent;     /* pura background visible */
+  border-radius: 999px;
+
+  box-shadow: 0 0 0 rgba(0,0,0,0);           /* No glow */
+  transition: none;                        /* Disable all hover effects */
+}
+
+
+
+.animated-word {
+  display: inline-block;
+  animation: slideFade 0.8s ease;
+}
+
+@keyframes slideFade {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+
+
+
+
+
+
+
+/* ============================
+   FULLSCREEN INTRO (LOCKED)
+============================= */
+
+.hero-container {
+  transition: all 1.1s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* Page load pe full screen */
+.hero-container.fullscreen {
+  height: 100vh;
+}
+
+/* Full screen video */
+.hero-container.fullscreen .hero-video-wrapper {
+  width: 100%;
+  height: 118vh;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Smooth cinematic motion */
+.hero-video-wrapper {
+  transition: all 1.1s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.hero-video {
+  transition: transform 1.1s ease;
+}
+
+/* Slight zoom when full screen */
+.hero-container.fullscreen .hero-video {
+  transform: scale(1.05);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===============================
+   MOBILE & TABLET RESPONSIVE
+================================ */
+
+@media (max-width: 1024px) {
+
+  .hero-video-wrapper {
+    width: 92%;
+    height: 75vh;
+    border-radius: 35px;
+  }
+
+  .hero-title {
+    font-size: 2.8rem;
+  }
+
+  .hero-description {
+    font-size: 1rem;
+    max-width: 90%;
+  }
+
+  .btn-reds,
+  .btn-outliness {
+    padding: 12px 32px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .hero-container {
+    height: auto;
+    padding: 40px 0;
+  }
+
+  .hero-video-wrapper {
+    width: 95%;
+    height: 70vh;
+    border-radius: 28px;
+  }
+
+  .hero-content {
+    width: 90%;
+  }
+
+  .hero-title {
+    font-size: 2.2rem;
+    line-height: 1.2;
+  }
+
+  .hero-description {
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .btn-reds,
+  .btn-outliness {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .hero-video-wrapper {
+    height: 65vh;
+    border-radius: 22px;
+  }
+
+  .hero-title {
+    font-size: 1.9rem;
+  }
+
+  .hero-description {
+    font-size: 0.9rem;
+  }
+
+  .btn-reds,
+  .btn-outliness {
+    padding: 12px 26px;
+    font-size: 0.9rem;
+  }
+}

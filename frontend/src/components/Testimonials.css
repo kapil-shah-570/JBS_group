@@ -1,0 +1,254 @@
+.testimonials-wrapper {
+  background-color: #f8f5f0;
+  padding: 80px 0;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+}
+
+.main-title {
+  text-align: center;
+  font-size: 5.8rem;
+  font-weight: 700;
+  margin-bottom: 60px;
+}
+
+.scroll-container {
+  display: flex;
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+.track {
+  display: flex;
+  gap: 30px;
+  width: max-content;
+}
+
+/* Row 1 Animation */
+.right-to-left {
+  animation: scrollRTL 40s linear infinite;
+}
+
+/* Row 2 Animation */
+.left-to-right {
+  animation: scrollLTR 40s linear infinite;
+}
+
+@keyframes scrollRTL {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-33.33%); }
+}
+
+@keyframes scrollLTR {
+  0% { transform: translateX(-33.33%); }
+  100% { transform: translateX(0); }
+}
+
+/* Fixed Size Card Styling */
+.testimonial-card {
+  background: #ffffff;
+  border: 1.5px solid rgb(219, 145, 145); /* Light red border like image */
+  border-radius: 20px;
+  padding: 35px;
+  width: calc(33.33vw - 60px); /* 1 row mein 3 cards */
+  min-width: 400px;
+  height: 250px; /* Fixed height to prevent size change on hover */
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.4s ease, color 0.4s ease;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.quote-icon {
+  font-size: 60px;
+  font-family: serif;
+  color: #000;
+  line-height: 1;
+}
+
+.user-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user-meta {
+  margin-bottom: 15px;
+}
+
+.user-name {
+  font-weight: 700;
+  font-size: 17px;
+  margin-right: 10px;
+}
+
+.user-role {
+  font-size: 14px;
+  color: #666;
+}
+
+.testimonial-desc {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* Hover Effect - Exact as per requested image */
+.testimonial-card:hover {
+  background-color: #333333; /* Dark color on hover */
+}
+
+.testimonial-card:hover .quote-icon,
+.testimonial-card:hover .user-name,
+.testimonial-card:hover .user-role,
+.testimonial-card:hover .testimonial-desc {
+  color: #ffffff; /* White text on hover */
+}
+
+.testimonial-card:hover .user-role {
+  opacity: 0.8;
+}
+
+/* Stop scrolling on hover */
+.scroll-container:hover .track {
+  animation-play-state: paused;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .testimonial-card {
+    min-width: 300px;
+    height: auto;
+  }
+}
+
+
+
+
+/* ===============================
+   Tablet (≤ 1024px)
+================================ */
+@media (max-width: 1024px) {
+  .main-title {
+    font-size: 4rem;
+    margin-bottom: 40px;
+  }
+
+  .testimonial-card {
+    min-width: 320px;
+    width: 320px;
+    height: 240px;
+    padding: 28px;
+  }
+
+  .quote-icon {
+    font-size: 50px;
+  }
+
+  .user-avatar {
+    width: 65px;
+    height: 65px;
+  }
+
+  .testimonial-desc {
+    font-size: 14px;
+  }
+}
+
+/* ===============================
+   Mobile (≤ 768px)
+================================ */
+@media (max-width: 768px) {
+  .testimonials-wrapper {
+    padding: 60px 0;
+  }
+
+  .main-title {
+    font-size: 3rem;
+    margin-bottom: 30px;
+  }
+
+  .scroll-container {
+    margin-bottom: 25px;
+  }
+
+  .track {
+    gap: 18px;
+  }
+
+  .testimonial-card {
+    min-width: 260px;
+    width: 260px;
+    height: auto;
+    padding: 22px;
+    border-radius: 18px;
+  }
+
+  .quote-icon {
+    font-size: 42px;
+  }
+
+  .user-avatar {
+    width: 55px;
+    height: 55px;
+  }
+
+  .user-name {
+    font-size: 15px;
+  }
+
+  .user-role {
+    font-size: 12px;
+  }
+
+  .testimonial-desc {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+
+/* ===============================
+   Small Phones (≤ 480px)
+================================ */
+@media (max-width: 480px) {
+  .main-title {
+    font-size: 2.4rem;
+  }
+
+  .testimonial-card {
+    min-width: 220px;
+    width: 220px;
+    padding: 18px;
+    border-radius: 16px;
+  }
+
+  .quote-icon {
+    font-size: 36px;
+  }
+
+  .user-avatar {
+    width: 48px;
+    height: 48px;
+  }
+
+  .user-name {
+    font-size: 14px;
+  }
+
+  .testimonial-desc {
+    font-size: 12.5px;
+  }
+}
+
+
+
+

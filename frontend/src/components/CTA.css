@@ -1,0 +1,149 @@
+.cta-container {
+  position: relative;
+  background-color: #ffffff;
+  padding: 100px 8%;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  overflow: hidden; /* Image ko container se bahar na nikalne ke liye */
+}
+
+.cta-content {
+  max-width: 600px;
+  z-index: 2;
+}
+
+.cta-heading {
+  font-size: 2.2rem;
+  line-height: 1.4;
+  color: #1a1a1a;
+  font-weight: 400;
+  margin-bottom: 30px;
+}
+
+/* Bold words matching the image */
+.cta-heading strong {
+  font-weight: 700;
+}
+
+.highlight-red {
+  color: #e31e24; /* Red color from image */
+  font-weight: 700;
+}
+
+.cta-button {
+  background-color: #e31e24;
+  color: #ffffff;
+  border: none;
+  padding: 15px 35px;
+  border-radius: 50px; /* Fully rounded button */
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.cta-button:hover {
+  background-color: #c1181d;
+}
+
+/* Ship image positioning */
+.cta-image-wrapper {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 50%; /* Image taking half screen width */
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.cta-ship-image {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: bottom right;
+}
+
+
+
+/* ===============================
+   Tablet (≤ 1024px)
+================================ */
+@media (max-width: 1024px) {
+  .cta-container {
+    padding: 80px 6%;
+  }
+
+  .cta-heading {
+    font-size: 2rem;
+  }
+
+  .cta-image-wrapper {
+    width: 45%;
+  }
+}
+
+/* ===============================
+   Mobile (≤ 768px)
+================================ */
+@media (max-width: 768px) {
+  .cta-container {
+    padding: 60px 6%;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+
+  .cta-content {
+    max-width: 100%;
+  }
+
+  .cta-heading {
+    font-size: 1.6rem;
+    line-height: 1.4;
+  }
+
+  .cta-button {
+    padding: 14px 34px;
+    font-size: 15px;
+  }
+
+  .cta-image-wrapper {
+    width: 100%;
+    position: relative;
+    height: auto;
+    margin-top: 40px;
+    justify-content: center;
+  }
+
+  .cta-ship-image {
+    max-width: 85%;
+  }
+}
+
+/* ===============================
+   Small Phones (≤ 480px)
+================================ */
+@media (max-width: 480px) {
+  .cta-container {
+    padding: 50px 5%;
+  }
+
+  .cta-heading {
+    font-size: 1.35rem;
+  }
+
+  .cta-button {
+    width: 100%;
+    max-width: 300px;
+    padding: 13px 0;
+    font-size: 14px;
+  }
+
+  .cta-ship-image {
+    max-width: 95%;
+  }
+}
+
